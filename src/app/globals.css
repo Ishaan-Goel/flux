@@ -1,26 +1,131 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/*
+ * Design system: adapted from the "Hyper Foundation" reference (Hyperliquid-
+ * style dark cryptofinance UI) — a near-monochromatic dark canvas with a
+ * single luminous mint accent, pill-shaped controls, and a signature mint
+ * outer-glow shadow standing in for drop shadows.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --color-forest-depths: var(--forest-depths);
+  --color-midnight-tide: var(--midnight-tide);
+  --color-shadow-teal: var(--shadow-teal);
+  --color-charcoal-hairline: var(--charcoal-hairline);
+  --color-abyss-green: var(--abyss-green);
+  --color-deep-lagoon: var(--deep-lagoon);
+  --color-mist-gray: var(--mist-gray);
+  --color-pure-light: var(--pure-light);
+  --color-mint-glow: var(--mint-glow);
+  --color-teal-pulse: var(--teal-pulse);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+
+  --radius-card: 12px;
+  --radius-pill: 60px;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 12px;
+
+  /* Reference palette */
+  --forest-depths: #072724;
+  --midnight-tide: #0f3933;
+  --shadow-teal: #23524c;
+  --charcoal-hairline: #2c2e33;
+  --abyss-green: #122d28;
+  --deep-lagoon: #1c3f38;
+  --mist-gray: #b0c5c1;
+  --pure-light: #ffffff;
+  --mint-glow: #97fcd7;
+  --teal-pulse: #33998c;
+
+  /* shadcn-style aliases mapped onto the palette above */
+  --background: var(--forest-depths);
+  --foreground: var(--pure-light);
+  --card: var(--shadow-teal);
+  --card-foreground: var(--pure-light);
+  --border: var(--charcoal-hairline);
+  --input: rgba(255, 255, 255, 0.08);
+  --primary: var(--mint-glow);
+  --primary-foreground: var(--midnight-tide);
+  --secondary: var(--shadow-teal);
+  --secondary-foreground: var(--pure-light);
+  --muted: var(--midnight-tide);
+  --muted-foreground: var(--mist-gray);
+  --accent: var(--shadow-teal);
+  --accent-foreground: var(--mint-glow);
+  --ring: var(--mint-glow);
+
+  --shadow-glow: 0px 0px 20px 5px rgba(151, 252, 215, 0.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Scrollbar */
+.sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(151, 252, 215, 0.2); }
+.sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(151, 252, 215, 0.35); }
+.sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgba(151, 252, 215, 0.2) transparent; }
+
+@keyframes fillBlock {
+  from { opacity: 0.2; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-block {
+  0%, 100% { opacity: 0.2; }
+  50%       { opacity: 0.5; }
+}
+
+/* Organic blob atmosphere, layered back-to-front per the reference system */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(2%, -3%) scale(1.05); }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
 }
